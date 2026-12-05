@@ -6,6 +6,21 @@ on:
   pull_request:
 
 jobs:
+  format:
+    name: Check formatting (clang-format)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install clang-format
+        # Pinned so CI and local formatting produce identical output.
+        run: pip install clang-format==19.1.7
+
+      - name: Run clang-format check
+        run: |
+          git ls-files -z '*.c' '*.h' '*.cpp' '*.hpp' \
+            | xargs -0 --no-run-if-empty clang-format --dry-run --Werror
+
   build:
     name: Build (ESP32-S3)
     runs-on: ubuntu-latest
