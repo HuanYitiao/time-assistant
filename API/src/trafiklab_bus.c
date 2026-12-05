@@ -8,8 +8,8 @@
 #include "esp_crt_bundle.h"
 #include "esp_http_client.h"
 
-extern const char _binary_config_config_json_start[];
-extern const char _binary_config_config_json_end[];
+extern const char _binary_config_json_start[];
+extern const char _binary_config_json_end[];
 
 #define DEFAULT_TIMEOUT_SECONDS 15
 #define MAX_RESPONSE_BYTES (1024U * 1024U)
@@ -41,9 +41,8 @@ int trafiklab_bus_load_config(trafiklab_bus_config_t *config, char *error_messag
     }
 
     memset(config, 0, sizeof(*config));
-    size_t json_length =
-        (size_t)(_binary_config_config_json_end - _binary_config_config_json_start);
-    cJSON *root = cJSON_ParseWithLength(_binary_config_config_json_start, json_length);
+    size_t json_length = (size_t)(_binary_config_json_end - _binary_config_json_start);
+    cJSON *root = cJSON_ParseWithLength(_binary_config_json_start, json_length);
     if (!root)
     {
         set_error(error_message, error_message_size, "Embedded config is not valid JSON");
