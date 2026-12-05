@@ -1,0 +1,21 @@
+menu "Time Assistant"
+
+    config TA_WIFI_MAX_RETRY
+        int "Wi-Fi connection retries"
+        default 10
+        help
+            How many times to retry joining the network before giving up.
+
+    config TA_REFRESH_INTERVAL_SECONDS
+        int "Departure refresh interval (seconds)"
+        default 60
+        range 10 3600
+        help
+            How often the departure board is fetched and printed.
+
+    config TA_MAX_DEPARTURES_PRINTED
+        int "Departures printed per refresh"
+        default 10
+        range 1 100
+
+endmenu
