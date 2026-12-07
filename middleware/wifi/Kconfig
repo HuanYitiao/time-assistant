@@ -1,0 +1,9 @@
+menu "Time Assistant Wi-Fi"
+
+    config TA_WIFI_MAX_RETRY
+        int "Wi-Fi connection retries"
+        default 10
+        help
+            How many times to retry joining the network before giving up.
+
+endmenu

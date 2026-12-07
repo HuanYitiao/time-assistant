@@ -5,4 +5,4 @@ managed_components/
 .vscode/
 *.pyc
 API/config/config.json
-main/wifi_credentials.h
+wifi_credentials.h

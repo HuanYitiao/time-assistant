@@ -11,13 +11,17 @@ source /YOUR_ROOT_DIR/.espressif/v6.1.1/esp-idf/export.sh
 idf.py build
 ```
 
-## Sample data or live API
+## Departures serial test
 
-The firmware prints built-in sample data by default: no Wi-Fi, no API quota used.
+`main/main.c` is the application. `main/test/departures_test.c` is a manual test that prints the
+departure board over serial. To run it, open `idf.py menuconfig` -> **Time Assistant**, enable
+**Run the departures serial test** and flash.
+
+The test prints built-in sample data by default: no Wi-Fi, no API quota used.
 
 To get real departures:
 
-1. Fill in `main/wifi_credentials.h` (2.4 GHz Wi-Fi only) and `API/config/config.json`.
+1. Fill in `middleware/wifi/wifi_credentials.h` (2.4 GHz Wi-Fi only) and `API/config/config.json`.
    Both are created by the first build and ignored by Git.
 2. Run `idf.py menuconfig`, open **Time Assistant** and enable **Use live Trafiklab API**.
 3. Run `idf.py -p PORT flash monitor`.

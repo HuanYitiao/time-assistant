@@ -1,3 +1,5 @@
+#include "departures_test.h"
+
 #include <stdio.h>
 #include <string.h>
 
@@ -19,7 +21,7 @@
 extern const char _binary_sample_departures_json_start[];
 extern const char _binary_sample_departures_json_end[];
 
-static const char *TAG = "time_assistant";
+static const char *TAG = "departures_test";
 
 static esp_err_t init_nvs(void)
 {
@@ -174,7 +176,7 @@ static bool prepare_live_api(trafiklab_bus_config_t *config)
     return true;
 }
 
-void app_main(void)
+void departures_test_start(void)
 {
     static trafiklab_bus_config_t config;
 
