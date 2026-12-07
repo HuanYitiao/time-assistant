@@ -11,11 +11,16 @@ source /YOUR_ROOT_DIR/.espressif/v6.1.1/esp-idf/export.sh
 idf.py build
 ```
 
-## Departures serial test
+## Manual tests
 
-`main/main.c` is the application. `main/test/departures_test.c` is a manual test that prints the
-departure board over serial. To run it, open `idf.py menuconfig` -> **Time Assistant**, enable
-**Run the departures serial test** and flash.
+`main/main.c` is the application. The manual tests are in `main/test/`. To run one, open
+`idf.py menuconfig` -> **Time Assistant** -> **Program to run**, select it, save and flash.
+
+### SR602 motion sensor
+
+Logs when motion starts and stops. Wire OUT to GPIO4, + to 3V3 and - to GND.
+
+### Departures over serial
 
 The test prints built-in sample data by default: no Wi-Fi, no API quota used.
 

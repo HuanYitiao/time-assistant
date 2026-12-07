@@ -1,0 +1,26 @@
+#ifndef TA_PINS_H
+#define TA_PINS_H
+
+#include "soc/gpio_num.h"
+
+/*
+ * Every GPIO used by the project is defined here, so conflicts are easy to spot.
+ * Name them PIN_<DEVICE>_<SIGNAL>, for example PIN_LCD_SCLK.
+ *
+ * ESP32-S3 N16R8:
+ *   Free to use:    1, 2, 4-18, 21, 38-42, 47, 48
+ *                   39-42 double as external JTAG pins.
+ *                   38 or 48 drives the RGB LED on many dev boards.
+ *                   11-18 are ADC2, which is unreliable while Wi-Fi is on. Use 1-10 for analog.
+ *   Do not use:     26-37 (flash and octal PSRAM)
+ *   Already taken:  19, 20 (USB), 43, 44 (serial console)
+ *   Boot strapping: 0, 3, 45, 46. Their level at reset affects how the chip boots.
+ */
+
+/* On-board BOOT button, low when pressed */
+#define PIN_BOOT_BUTTON GPIO_NUM_0
+
+// SR602 PIR motion sensor
+#define PIN_PIR_OUT GPIO_NUM_4
+
+#endif
