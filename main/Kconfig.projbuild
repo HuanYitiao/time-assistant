@@ -1,5 +1,13 @@
 menu "Time Assistant"
 
+    config TA_USE_LIVE_API
+        bool "Use live Trafiklab API"
+        default n
+        help
+            Off: print the built-in main/sample_departures.json. No Wi-Fi, no API key and no API
+            quota are used.
+            On: join Wi-Fi and fetch real departures, which counts against the API quota.
+
     config TA_WIFI_MAX_RETRY
         int "Wi-Fi connection retries"
         default 10

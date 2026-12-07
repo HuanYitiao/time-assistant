@@ -8,4 +8,5 @@ endif()
 
 idf_component_register(SRCS "time_assistant.c" "wifi.c"
                     INCLUDE_DIRS "."
+                    EMBED_TXTFILES "sample_departures.json"
                     REQUIRES API esp_wifi esp_netif esp_event nvs_flash)
