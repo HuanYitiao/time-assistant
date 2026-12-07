@@ -11,6 +11,20 @@ source /YOUR_ROOT_DIR/.espressif/v6.1.1/esp-idf/export.sh
 idf.py build
 ```
 
+## Sample data or live API
+
+The firmware prints built-in sample data by default: no Wi-Fi, no API quota used.
+
+To get real departures:
+
+1. Fill in `main/wifi_credentials.h` (2.4 GHz Wi-Fi only) and `API/config/config.json`.
+   Both are created by the first build and ignored by Git.
+2. Run `idf.py menuconfig`, open **Time Assistant** and enable **Use live Trafiklab API**.
+3. Run `idf.py -p PORT flash monitor`.
+
+Live mode sends a request every 60 seconds while the board is powered. Disable the option and
+flash again when you are done testing.
+
 ## API module
 
 The portable API implementation is in `API/`. It provides the core configuration,
