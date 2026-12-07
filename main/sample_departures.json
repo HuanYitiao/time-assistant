@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-12-07T15:40:00",
+  "stops": [{ "id": "740039727", "name": "Lahagsgatan" }],
+  "departures": [
+    {
+      "scheduled": "2026-12-07T15:42:00", "realtime": "2026-12-07T15:42:00",
+      "delay": 0, "canceled": false, "is_realtime": true,
+      "route": { "designation": "1", "direction": "Sample Centrum", "origin": { "name": "Sample Norra" }, "destination": { "name": "Sample Centrum" } },
+      "realtime_platform": { "designation": "A" }
+    },
+    {
+      "scheduled": "2026-12-07T15:45:00", "realtime": "2026-12-07T15:49:00",
+      "delay": 240, "canceled": false, "is_realtime": true,
+      "route": { "designation": "12", "direction": "Sample Sjukhuset", "origin": { "name": "Sample Centrum" }, "destination": { "name": "Sample Sjukhuset" } },
+      "realtime_platform": { "designation": "B" }
+    },
+    {
+      "scheduled": "2026-12-07T15:51:00", "realtime": "2026-12-07T15:50:00",
+      "delay": -60, "canceled": false, "is_realtime": true,
+      "route": { "designation": "1", "direction": "Sample Östergård", "origin": { "name": "Sample Centrum" }, "destination": { "name": "Sample Östergård" } },
+      "realtime_platform": { "designation": "B" }
+    },
+    {
+      "scheduled": "2026-12-07T15:57:00", "realtime": "2026-12-07T15:57:00",
+      "delay": 0, "canceled": true, "is_realtime": true,
+      "route": { "designation": "12", "direction": "Sample Centrum", "origin": { "name": "Sample Sjukhuset" }, "destination": { "name": "Sample Centrum" } },
+      "realtime_platform": { "designation": "A" }
+    },
+    {
+      "scheduled": "2026-12-07T16:05:00", "realtime": "2026-12-07T16:05:00",
+      "delay": 0, "canceled": false, "is_realtime": false,
+      "route": { "designation": "540", "direction": "Sample Long Destination Name Resecentrum", "origin": { "name": "Sample Centrum" }, "destination": { "name": "Sample Long Destination Name Resecentrum" } },
+      "realtime_platform": null
+    }
+  ]
+}
