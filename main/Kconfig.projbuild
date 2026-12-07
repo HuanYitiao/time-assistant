@@ -1,11 +1,21 @@
 menu "Time Assistant"
 
-    config TA_RUN_DEPARTURES_TEST
-        bool "Run the departures serial test"
-        default n
+    choice TA_PROGRAM
+        prompt "Program to run"
+        default TA_RUN_APP
         help
-            On: run main/test/departures_test.c, which prints the departure board over serial.
-            Off: run the normal application in main/main.c.
+            Run the normal application or one of the manual tests in main/test.
+
+        config TA_RUN_APP
+            bool "Application"
+
+        config TA_RUN_DEPARTURES_TEST
+            bool "Test: print departures over serial"
+
+        config TA_RUN_SR602_TEST
+            bool "Test: SR602 motion sensor"
+
+    endchoice
 
     config TA_USE_LIVE_API
         bool "Use live Trafiklab API"
