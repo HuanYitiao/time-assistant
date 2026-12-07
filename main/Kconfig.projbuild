@@ -1,5 +1,12 @@
 menu "Time Assistant"
 
+    config TA_RUN_DEPARTURES_TEST
+        bool "Run the departures serial test"
+        default n
+        help
+            On: run main/test/departures_test.c, which prints the departure board over serial.
+            Off: run the normal application in main/main.c.
+
     config TA_USE_LIVE_API
         bool "Use live Trafiklab API"
         default n
