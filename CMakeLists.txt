@@ -2,7 +2,7 @@
 # CMakeLists in this exact order for cmake to work correctly
 cmake_minimum_required(VERSION 3.22)
 
-set(EXTRA_COMPONENT_DIRS "API")
+set(EXTRA_COMPONENT_DIRS "API" "middleware")
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(time_assistant)

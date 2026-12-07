@@ -15,12 +15,6 @@ menu "Time Assistant"
             quota are used.
             On: join Wi-Fi and fetch real departures, which counts against the API quota.
 
-    config TA_WIFI_MAX_RETRY
-        int "Wi-Fi connection retries"
-        default 10
-        help
-            How many times to retry joining the network before giving up.
-
     config TA_REFRESH_INTERVAL_SECONDS
         int "Departure refresh interval (seconds)"
         default 60

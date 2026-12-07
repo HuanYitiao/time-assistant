@@ -65,7 +65,8 @@ esp_err_t wifi_connect_blocking(void)
 {
     if (strlen(WIFI_SSID) == 0 || strcmp(WIFI_SSID, "YOUR_WIFI_NAME") == 0)
     {
-        ESP_LOGE(TAG, "Wi-Fi SSID is not set. Fill in main/wifi_credentials.h and rebuild");
+        ESP_LOGE(TAG,
+                 "Wi-Fi SSID is not set. Fill in middleware/wifi/wifi_credentials.h and rebuild");
         return ESP_ERR_INVALID_ARG;
     }
 
