@@ -1,4 +1,5 @@
 #include "departures_test.h"
+#include "display_test.h"
 #include "esp_log.h"
 #include "sr602_test.h"
 
@@ -8,6 +9,8 @@ void app_main(void)
     departures_test_start();
 #elif defined(CONFIG_TA_RUN_SR602_TEST)
     sr602_test_run();
+#elif defined(CONFIG_TA_RUN_DISPLAY_TEST)
+    display_test_run();
 #else
     ESP_LOGI("main", "Time Assistant started");
 #endif
