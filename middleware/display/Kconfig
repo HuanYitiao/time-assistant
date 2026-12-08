@@ -1,0 +1,9 @@
+menu "Time Assistant display"
+
+    config TA_DISPLAY_ROTATE_180
+        bool "Rotate the display by 180 degrees"
+        default y
+        help
+            Change this if the picture is upside down in your enclosure.
+
+endmenu

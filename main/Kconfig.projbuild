@@ -15,6 +15,9 @@ menu "Time Assistant"
         config TA_RUN_SR602_TEST
             bool "Test: SR602 motion sensor"
 
+        config TA_RUN_DISPLAY_TEST
+            bool "Test: OLED display"
+
     endchoice
 
     config TA_USE_LIVE_API

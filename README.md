@@ -20,6 +20,24 @@ idf.py build
 
 Logs when motion starts and stops. Wire OUT to GPIO4, + to 3V3 and - to GND.
 
+### OLED display
+
+Waveshare 1.3inch OLED Module (C). Shows a border, Swedish text and a counter, and switches the
+panel off for 2 seconds every 10 seconds.
+
+The module ships in SPI mode. For I2C, move the IM resistor on the back from 0 to 1, then wire:
+
+| Module | ESP32-S3 |
+|---|---|
+| VCC | 3V3 |
+| GND, CS, DC | GND |
+| DIN | GPIO8 (SDA) |
+| CLK | GPIO9 (SCL) |
+| RST | GPIO18 |
+
+If the picture is upside down, toggle **Component config -> Time Assistant display -> Rotate the
+display by 180 degrees**.
+
 ### Departures over serial
 
 The test prints built-in sample data by default: no Wi-Fi, no API quota used.
