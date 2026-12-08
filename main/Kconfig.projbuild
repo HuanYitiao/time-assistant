@@ -18,6 +18,9 @@ menu "Time Assistant"
         config TA_RUN_DISPLAY_TEST
             bool "Test: OLED display"
 
+        config TA_RUN_INMP441_TEST
+            bool "Test: INMP441 microphone"
+
     endchoice
 
     config TA_USE_LIVE_API
