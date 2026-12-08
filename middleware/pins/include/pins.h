@@ -28,4 +28,9 @@
 #define PIN_OLED_SCL GPIO_NUM_9
 #define PIN_OLED_RST GPIO_NUM_18
 
+// INMP441 MEMS microphone (I2S)
+#define PIN_MIC_SCK GPIO_NUM_5
+#define PIN_MIC_WS GPIO_NUM_6
+#define PIN_MIC_SD GPIO_NUM_7
+
 #endif
