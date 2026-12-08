@@ -23,4 +23,9 @@
 // SR602 PIR motion sensor
 #define PIN_PIR_OUT GPIO_NUM_4
 
+// SH1107 OLED display (I2C)
+#define PIN_OLED_SDA GPIO_NUM_8
+#define PIN_OLED_SCL GPIO_NUM_9
+#define PIN_OLED_RST GPIO_NUM_18
+
 #endif
