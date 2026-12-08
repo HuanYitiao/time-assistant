@@ -4,5 +4,6 @@ sdkconfig.old
 managed_components/
 .vscode/
 *.pyc
+*.wav
 API/config/config.json
 wifi_credentials.h

@@ -38,6 +38,25 @@ The module ships in SPI mode. For I2C, move the IM resistor on the back from 0 t
 If the picture is upside down, toggle **Component config -> Time Assistant display -> Rotate the
 display by 180 degrees**.
 
+### INMP441 microphone
+
+| Module | ESP32-S3 |
+|---|---|
+| VDD | 3V3 (not 5 V) |
+| GND, L/R | GND |
+| SCK | GPIO5 |
+| WS | GPIO6 |
+| SD | GPIO7 |
+
+Flash the test, then run this instead of the monitor:
+
+```console
+python tools/record_wav.py PORT
+```
+
+It prints the microphone level every second. Press BOOT on the board to record 5 seconds, which are
+saved as `recording.wav`. `dropped` must stay 0.
+
 ### Departures over serial
 
 The test prints built-in sample data by default: no Wi-Fi, no API quota used.
