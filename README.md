@@ -57,6 +57,12 @@ python tools/record_wav.py PORT
 It prints the microphone level every second. Press BOOT on the board to record 5 seconds, which are
 saved as `recording.wav`. `dropped` must stay 0.
 
+### On-board RGB LED
+
+The WS2812 on GPIO38 shows red, green, blue and white for one second each, then turns off. The log
+names each color. The LED on our boards takes RGB order instead of the usual GRB; if colors are swapped
+on another board, change `color_component_format` in `middleware/rgb_led/rgb_led.c`.
+
 ### Departures over serial
 
 The test prints built-in sample data by default: no Wi-Fi, no API quota used.

@@ -33,4 +33,7 @@
 #define PIN_MIC_WS GPIO_NUM_6
 #define PIN_MIC_SD GPIO_NUM_7
 
+// On-board WS2812 RGB LED
+#define PIN_RGB_LED GPIO_NUM_38
+
 #endif

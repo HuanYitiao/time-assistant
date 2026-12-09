@@ -21,6 +21,9 @@ menu "Time Assistant"
         config TA_RUN_INMP441_TEST
             bool "Test: INMP441 microphone"
 
+        config TA_RUN_RGB_LED_TEST
+            bool "Test: on-board RGB LED"
+
     endchoice
 
     config TA_USE_LIVE_API

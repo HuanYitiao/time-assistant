@@ -2,6 +2,7 @@
 #include "display_test.h"
 #include "esp_log.h"
 #include "inmp441_test.h"
+#include "rgb_led_test.h"
 #include "sr602_test.h"
 
 void app_main(void)
@@ -14,6 +15,8 @@ void app_main(void)
     display_test_run();
 #elif defined(CONFIG_TA_RUN_INMP441_TEST)
     inmp441_test_run();
+#elif defined(CONFIG_TA_RUN_RGB_LED_TEST)
+    rgb_led_test_run();
 #else
     ESP_LOGI("main", "Time Assistant started");
 #endif
