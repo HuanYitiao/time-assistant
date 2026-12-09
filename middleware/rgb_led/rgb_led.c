@@ -17,6 +17,8 @@ esp_err_t rgb_led_init(gpio_num_t pin)
         .strip_gpio_num = pin,
         .max_leds = 1,
         .led_model = LED_MODEL_WS2812,
+        /* The LED on our boards takes RGB, not the GRB that WS2812 normally uses. */
+        .color_component_format = LED_STRIP_COLOR_COMPONENT_FMT_RGB,
     };
     const led_strip_rmt_config_t rmt_config = {
         .resolution_hz = RMT_RESOLUTION_HZ,

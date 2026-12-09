@@ -60,7 +60,8 @@ saved as `recording.wav`. `dropped` must stay 0.
 ### On-board RGB LED
 
 The WS2812 on GPIO38 shows red, green, blue and white for one second each, then turns off. The log
-names each color; if the LED shows a different one, the LED uses another color order.
+names each color. The LED on our boards takes RGB order instead of the usual GRB; if colors are swapped
+on another board, change `color_component_format` in `middleware/rgb_led/rgb_led.c`.
 
 ### Departures over serial
 
