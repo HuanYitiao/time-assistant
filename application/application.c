@@ -1,8 +1,9 @@
 #include "application.h"
 
-#include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+
+#include "esp_log.h"
 #include "file_system.h"
 #include "motion_events.h"
 #include "motion_register.h"

@@ -18,15 +18,15 @@
 
 static const char *TAG = "wifi";
 
-static EventGroupHandle_t s_wifi_events;
-static esp_netif_t       *s_station_netif;
+static EventGroupHandle_t           s_wifi_events;
+static esp_netif_t                 *s_station_netif;
 static esp_event_handler_instance_t s_wifi_handler_instance;
 static esp_event_handler_instance_t s_ip_handler_instance;
-static int  s_retry_count;
-static bool s_driver_initialized;
-static bool s_handlers_registered;
-static bool s_configured;
-static bool s_started;
+static int                          s_retry_count;
+static bool                         s_driver_initialized;
+static bool                         s_handlers_registered;
+static bool                         s_configured;
+static bool                         s_started;
 
 static void wifi_event_handler(void *arg, esp_event_base_t event_base, int32_t event_id,
                                void *event_data)
@@ -140,18 +140,16 @@ esp_err_t wifi_start(void)
 
     if (!s_handlers_registered)
     {
-        err = esp_event_handler_instance_register(WIFI_EVENT, ESP_EVENT_ANY_ID,
-                                                  &wifi_event_handler, NULL,
-                                                  &s_wifi_handler_instance);
+        err = esp_event_handler_instance_register(WIFI_EVENT, ESP_EVENT_ANY_ID, &wifi_event_handler,
+                                                  NULL, &s_wifi_handler_instance);
         if (err != ESP_OK)
         {
             ESP_LOGE(TAG, "Could not register Wi-Fi event handler: %s", esp_err_to_name(err));
             return err;
         }
 
-        err = esp_event_handler_instance_register(IP_EVENT, IP_EVENT_STA_GOT_IP,
-                                                  &wifi_event_handler, NULL,
-                                                  &s_ip_handler_instance);
+        err = esp_event_handler_instance_register(
+            IP_EVENT, IP_EVENT_STA_GOT_IP, &wifi_event_handler, NULL, &s_ip_handler_instance);
         if (err != ESP_OK)
         {
             ESP_LOGE(TAG, "Could not register IP event handler: %s", esp_err_to_name(err));
@@ -166,8 +164,7 @@ esp_err_t wifi_start(void)
     {
         wifi_config_t wifi_config = {0};
         strlcpy((char *)wifi_config.sta.ssid, WIFI_SSID, sizeof(wifi_config.sta.ssid));
-        strlcpy((char *)wifi_config.sta.password, WIFI_PASSWORD,
-                sizeof(wifi_config.sta.password));
+        strlcpy((char *)wifi_config.sta.password, WIFI_PASSWORD, sizeof(wifi_config.sta.password));
         wifi_config.sta.threshold.authmode =
             strlen(WIFI_PASSWORD) ? WIFI_AUTH_WPA2_PSK : WIFI_AUTH_OPEN;
 
@@ -206,7 +203,7 @@ esp_err_t wifi_wait_for_ip(uint32_t timeout_ms)
         return ESP_ERR_INVALID_STATE;
     }
 
-    TickType_t timeout = timeout_ms == UINT32_MAX ? portMAX_DELAY : pdMS_TO_TICKS(timeout_ms);
+    TickType_t  timeout = timeout_ms == UINT32_MAX ? portMAX_DELAY : pdMS_TO_TICKS(timeout_ms);
     EventBits_t bits = xEventGroupWaitBits(s_wifi_events, WIFI_CONNECTED_BIT | WIFI_FAIL_BIT,
                                            pdFALSE, pdFALSE, timeout);
     if (bits & WIFI_CONNECTED_BIT)
@@ -243,8 +240,7 @@ esp_err_t wifi_retry_connect(void)
 
 bool wifi_is_connected(void)
 {
-    return s_wifi_events != NULL
-           && (xEventGroupGetBits(s_wifi_events) & WIFI_CONNECTED_BIT) != 0;
+    return s_wifi_events != NULL && (xEventGroupGetBits(s_wifi_events) & WIFI_CONNECTED_BIT) != 0;
 }
 
 esp_err_t wifi_connect_blocking(void)

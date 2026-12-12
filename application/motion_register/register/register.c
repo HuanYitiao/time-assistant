@@ -21,8 +21,8 @@ static bool                        s_initialized;
 
 static esp_err_t read_json_file(const char *path, cJSON **root)
 {
-    uint8_t *contents = NULL;
-    size_t   contents_size = 0;
+    uint8_t  *contents = NULL;
+    size_t    contents_size = 0;
     esp_err_t err = file_system_read_file(path, &contents, &contents_size);
     if (err != ESP_OK)
     {
@@ -42,7 +42,7 @@ static esp_err_t write_json_file(const char *path, const cJSON *root)
         return ESP_ERR_NO_MEM;
     }
 
-    size_t contents_size = strlen(contents);
+    size_t    contents_size = strlen(contents);
     esp_err_t err = file_system_write_file(path, contents, contents_size);
     cJSON_free(contents);
     return err;
@@ -50,9 +50,8 @@ static esp_err_t write_json_file(const char *path, const cJSON *root)
 
 static bool json_integer_in_range(const cJSON *item, double minimum, double maximum)
 {
-    return cJSON_IsNumber(item) && isfinite(item->valuedouble)
-           && item->valuedouble >= minimum && item->valuedouble <= maximum
-           && floor(item->valuedouble) == item->valuedouble;
+    return cJSON_IsNumber(item) && isfinite(item->valuedouble) && item->valuedouble >= minimum
+           && item->valuedouble <= maximum && floor(item->valuedouble) == item->valuedouble;
 }
 
 static esp_err_t parse_histogram(const cJSON *root, motion_register_histogram_t *histogram)
@@ -72,9 +71,9 @@ static esp_err_t parse_histogram(const cJSON *root, motion_register_histogram_t 
         return ESP_ERR_INVALID_RESPONSE;
     }
 
-    int year = 0;
-    int month = 0;
-    int day = 0;
+    int  year = 0;
+    int  month = 0;
+    int  day = 0;
     char trailing = '\0';
     if (last_date->valuestring[0] != '\0')
     {
@@ -84,14 +83,13 @@ static esp_err_t parse_histogram(const cJSON *root, motion_register_histogram_t 
             return ESP_ERR_INVALID_RESPONSE;
         }
         static const int days_in_month[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
-        int max_day = days_in_month[month - 1];
-        bool leap_year = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
+        int              max_day = days_in_month[month - 1];
+        bool             leap_year = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
         if (month == 2 && leap_year)
         {
             max_day = 29;
         }
-        if (day > max_day || last_date->valuestring[4] != '-'
-            || last_date->valuestring[7] != '-')
+        if (day > max_day || last_date->valuestring[4] != '-' || last_date->valuestring[7] != '-')
         {
             return ESP_ERR_INVALID_RESPONSE;
         }
@@ -115,7 +113,7 @@ static esp_err_t parse_histogram(const cJSON *root, motion_register_histogram_t 
 
 static esp_err_t load_histogram(motion_register_histogram_t *histogram)
 {
-    cJSON   *root = NULL;
+    cJSON    *root = NULL;
     esp_err_t err = read_json_file(HISTOGRAM_PATH, &root);
     if (err != ESP_OK)
     {
@@ -202,8 +200,8 @@ static int days_in_month(int year, int month)
 static bool parse_date(const char *date, int *year, int *month, int *day)
 {
     char trailing = '\0';
-    if (sscanf(date, "%4d-%2d-%2d%c", year, month, day, &trailing) != 3 || *month < 1
-        || *month > 12 || *day < 1 || *day > days_in_month(*year, *month))
+    if (sscanf(date, "%4d-%2d-%2d%c", year, month, day, &trailing) != 3 || *month < 1 || *month > 12
+        || *day < 1 || *day > days_in_month(*year, *month))
     {
         return false;
     }
@@ -213,12 +211,11 @@ static bool parse_date(const char *date, int *year, int *month, int *day)
 static int64_t civil_day_number(int year, unsigned int month, unsigned int day)
 {
     year -= month <= 2;
-    int era = (year >= 0 ? year : year - 399) / 400;
+    int          era = (year >= 0 ? year : year - 399) / 400;
     unsigned int year_of_era = (unsigned int)(year - era * 400);
     unsigned int adjusted_month = month > 2 ? month - 3 : month + 9;
     unsigned int day_of_year = (153 * adjusted_month + 2) / 5 + day - 1;
-    unsigned int day_of_era =
-        year_of_era * 365 + year_of_era / 4 - year_of_era / 100 + day_of_year;
+    unsigned int day_of_era = year_of_era * 365 + year_of_era / 4 - year_of_era / 100 + day_of_year;
     return (int64_t)era * 146097 + day_of_era;
 }
 
@@ -253,9 +250,9 @@ static esp_err_t update_day_count(const struct tm *local_time, bool *changed)
 
     int64_t previous_day =
         civil_day_number(last_year, (unsigned int)last_month, (unsigned int)last_day);
-    int64_t current_day = civil_day_number(local_time->tm_year + 1900,
-                                           (unsigned int)local_time->tm_mon + 1,
-                                           (unsigned int)local_time->tm_mday);
+    int64_t current_day =
+        civil_day_number(local_time->tm_year + 1900, (unsigned int)local_time->tm_mon + 1,
+                         (unsigned int)local_time->tm_mday);
     if (current_day < previous_day)
     {
         ESP_LOGW(TAG, "Local date moved backwards from %s to %s", s_histogram.last_date,
@@ -283,7 +280,7 @@ static esp_err_t update_histogram(time_t utc_time, bool motion_active)
         return ESP_FAIL;
     }
 
-    bool changed = false;
+    bool      changed = false;
     esp_err_t err = update_day_count(&local_time, &changed);
     if (err != ESP_OK)
     {
@@ -295,8 +292,7 @@ static esp_err_t update_histogram(time_t utc_time, bool motion_active)
         int64_t slot_number = (int64_t)utc_time / 600;
         if (slot_number < s_histogram.last_counted)
         {
-            ESP_LOGW(TAG, "Ignoring out-of-order motion time bucket: %" PRId64
-                          " < %" PRId64,
+            ESP_LOGW(TAG, "Ignoring out-of-order motion time bucket: %" PRId64 " < %" PRId64,
                      slot_number, s_histogram.last_counted);
         }
         else if (slot_number > s_histogram.last_counted)

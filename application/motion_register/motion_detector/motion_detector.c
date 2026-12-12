@@ -3,11 +3,12 @@
 #include <stdbool.h>
 #include <time.h>
 
-#include "esp_log.h"
-#include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "freertos/task.h"
+
+#include "esp_log.h"
+#include "esp_timer.h"
 #include "motion_events.h"
 #include "register.h"
 #include "time_service.h"
@@ -117,9 +118,8 @@ static void motion_detector_task(void *arg)
 
     while (true)
     {
-        if (xQueueReceive(s_event_queue, &event,
-                          pdMS_TO_TICKS(MOTION_DETECTOR_CHECK_INTERVAL_MS))
-            == pdTRUE
+        if (xQueueReceive(s_event_queue, &event, pdMS_TO_TICKS(MOTION_DETECTOR_CHECK_INTERVAL_MS))
+                == pdTRUE
             && event.active)
         {
             process_motion_event();
@@ -156,8 +156,8 @@ esp_err_t motion_detector_start(void)
         return ESP_ERR_NO_MEM;
     }
 
-    if (xTaskCreate(motion_detector_task, "motion_detector", MOTION_DETECTOR_TASK_STACK_BYTES,
-                    NULL, 5, &s_detector_task)
+    if (xTaskCreate(motion_detector_task, "motion_detector", MOTION_DETECTOR_TASK_STACK_BYTES, NULL,
+                    5, &s_detector_task)
         != pdPASS)
     {
         vQueueDelete(s_event_queue);

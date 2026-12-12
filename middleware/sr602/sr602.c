@@ -3,11 +3,12 @@
 #include <inttypes.h>
 #include <stdint.h>
 
-#include "driver/gpio.h"
-#include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "freertos/task.h"
+
+#include "driver/gpio.h"
+#include "esp_log.h"
 #include "motion_events.h"
 
 #define SR602_EVENT_QUEUE_LENGTH 16
@@ -29,8 +30,8 @@ static uint32_t      s_dropped_events;
 static void sr602_event_task(void *arg)
 {
     (void)arg;
-    bool             have_state = false;
-    bool             last_state = false;
+    bool                have_state = false;
+    bool                last_state = false;
     sr602_state_event_t event;
 
     while (true)
@@ -60,7 +61,7 @@ static void sr602_event_task(void *arg)
 
 static void sr602_gpio_isr(void *arg)
 {
-    const gpio_num_t pin = (gpio_num_t)(intptr_t)arg;
+    const gpio_num_t          pin = (gpio_num_t)(intptr_t)arg;
     const sr602_state_event_t event = {
         .active = gpio_get_level(pin) == 1,
         .initial = false,

@@ -1,7 +1,8 @@
 #include "motion_events.h"
 
-#include "esp_log.h"
 #include "freertos/FreeRTOS.h"
+
+#include "esp_log.h"
 
 ESP_EVENT_DEFINE_BASE(TA_MOTION_EVENTS);
 

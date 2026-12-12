@@ -7,15 +7,16 @@
 #include <string.h>
 #include <sys/time.h>
 
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+
 #include "cJSON.h"
-#include "file_system.h"
 #include "esp_event.h"
 #include "esp_log.h"
 #include "esp_netif.h"
 #include "esp_netif_sntp.h"
 #include "esp_timer.h"
-#include "freertos/FreeRTOS.h"
-#include "freertos/task.h"
+#include "file_system.h"
 #include "lwip/inet.h"
 #include "lwip/netdb.h"
 #include "lwip/sockets.h"
@@ -29,7 +30,7 @@
 #define TIME_SERVICE_TASK_STACK_BYTES (6 * 1024)
 #define TIME_STATE_PATH "time_state.json"
 
-static const char *TAG = "time_service";
+static const char    *TAG = "time_service";
 static const uint32_t s_retry_delays_seconds[] = {30, 60, 300, 3600};
 
 static TaskHandle_t s_task;
@@ -46,8 +47,7 @@ static esp_err_t parse_last_sync(const cJSON *root, time_t *last_sync_utc)
     const cJSON *sync = cJSON_GetObjectItemCaseSensitive(root, "last_sync_utc");
     if (!cJSON_IsNumber(version) || version->valueint != 1 || !cJSON_IsNumber(sync)
         || !isfinite(sync->valuedouble) || sync->valuedouble < 0
-        || sync->valuedouble > (double)INT64_MAX
-        || floor(sync->valuedouble) != sync->valuedouble)
+        || sync->valuedouble > (double)INT64_MAX || floor(sync->valuedouble) != sync->valuedouble)
     {
         return ESP_ERR_INVALID_RESPONSE;
     }
@@ -58,8 +58,8 @@ static esp_err_t parse_last_sync(const cJSON *root, time_t *last_sync_utc)
 
 static esp_err_t load_last_sync(time_t *last_sync_utc)
 {
-    uint8_t *contents = NULL;
-    size_t   contents_size = 0;
+    uint8_t  *contents = NULL;
+    size_t    contents_size = 0;
     esp_err_t err = file_system_read_file(TIME_STATE_PATH, &contents, &contents_size);
     if (err == ESP_ERR_INVALID_SIZE)
     {
@@ -140,14 +140,12 @@ static esp_err_t resolve_ntp_server(char *resolved_address, size_t address_size)
     int              result = getaddrinfo(NTP_HOSTNAME, NULL, &hints, &addresses);
     if (result != 0)
     {
-        ESP_LOGE(TAG, "Could not resolve NTP host %s (getaddrinfo error %d)", NTP_HOSTNAME,
-                 result);
+        ESP_LOGE(TAG, "Could not resolve NTP host %s (getaddrinfo error %d)", NTP_HOSTNAME, result);
         return ESP_FAIL;
     }
 
     const struct sockaddr_in *address = (const struct sockaddr_in *)addresses->ai_addr;
-    const char               *converted =
-        inet_ntop(AF_INET, &address->sin_addr, resolved_address, address_size);
+    const char *converted = inet_ntop(AF_INET, &address->sin_addr, resolved_address, address_size);
     freeaddrinfo(addresses);
     if (converted == NULL)
     {
@@ -161,7 +159,7 @@ static esp_err_t resolve_ntp_server(char *resolved_address, size_t address_size)
 
 static esp_err_t synchronize_once(time_t *sync_time_utc)
 {
-    char ntp_address[INET_ADDRSTRLEN];
+    char      ntp_address[INET_ADDRSTRLEN];
     esp_err_t err = resolve_ntp_server(ntp_address, sizeof(ntp_address));
     if (err != ESP_OK)
     {
@@ -273,8 +271,7 @@ static void time_service_task(void *arg)
         {
             if (s_have_previous_sync && synchronized_utc < s_previous_sync_utc)
             {
-                ESP_LOGW(TAG,
-                         "SNTP time moved backwards: new=%" PRId64 " previous=%" PRId64,
+                ESP_LOGW(TAG, "SNTP time moved backwards: new=%" PRId64 " previous=%" PRId64,
                          (int64_t)synchronized_utc, (int64_t)s_previous_sync_utc);
             }
 
@@ -301,8 +298,7 @@ static void time_service_task(void *arg)
             {
                 retry_index++;
             }
-            next_attempt_monotonic_us =
-                now_monotonic_us + (int64_t)delay_seconds * 1000000;
+            next_attempt_monotonic_us = now_monotonic_us + (int64_t)delay_seconds * 1000000;
             ESP_LOGW(TAG, "Next time synchronization attempt in %" PRIu32 " seconds",
                      delay_seconds);
         }
@@ -316,7 +312,7 @@ esp_err_t time_service_init(void)
         return ESP_ERR_INVALID_STATE;
     }
 
-    time_t saved_sync_utc = 0;
+    time_t    saved_sync_utc = 0;
     esp_err_t err = load_last_sync(&saved_sync_utc);
     if (err == ESP_OK)
     {
@@ -370,9 +366,8 @@ esp_err_t time_service_get_utc(time_t *utc_time, time_service_state_t *state)
     }
 
     int64_t sync_age_us = esp_timer_get_time() - last_sync_us;
-    *state = sync_age_us >= (int64_t)TIME_SYNC_INTERVAL_SECONDS * 1000000
-                 ? TIME_SERVICE_HOLDOVER
-                 : TIME_SERVICE_SYNCED;
+    *state = sync_age_us >= (int64_t)TIME_SYNC_INTERVAL_SECONDS * 1000000 ? TIME_SERVICE_HOLDOVER
+                                                                          : TIME_SERVICE_SYNCED;
 
     if (time(utc_time) == (time_t)-1 || *utc_time <= 0)
     {

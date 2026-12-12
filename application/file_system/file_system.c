@@ -7,8 +7,8 @@
 #include <string.h>
 #include <unistd.h>
 
-#include "esp_log.h"
 #include "esp_littlefs.h"
+#include "esp_log.h"
 
 #define STORAGE_MOUNT_PATH "/littlefs"
 #define STORAGE_PARTITION_LABEL "littlefs"
@@ -103,7 +103,7 @@ esp_err_t file_system_read_file(const char *path, uint8_t **contents, size_t *co
     *contents = NULL;
     *contents_size = 0;
 
-    char resolved_path[128];
+    char      resolved_path[128];
     esp_err_t err = resolve_path(path, resolved_path, sizeof(resolved_path));
     if (err != ESP_OK)
     {
@@ -140,8 +140,8 @@ esp_err_t file_system_read_file(const char *path, uint8_t **contents, size_t *co
         return ESP_ERR_NO_MEM;
     }
     size_t read_size = fread(buffer, 1, (size_t)file_size, file);
-    bool read_failed = ferror(file) != 0;
-    bool close_failed = fclose(file) != 0;
+    bool   read_failed = ferror(file) != 0;
+    bool   close_failed = fclose(file) != 0;
     if (read_failed || close_failed || read_size != (size_t)file_size)
     {
         free(buffer);
@@ -168,7 +168,7 @@ esp_err_t file_system_write_file(const char *path, const void *contents, size_t 
         return ESP_ERR_INVALID_SIZE;
     }
 
-    char resolved_path[128];
+    char      resolved_path[128];
     esp_err_t err = resolve_path(path, resolved_path, sizeof(resolved_path));
     if (err != ESP_OK)
     {
@@ -176,7 +176,7 @@ esp_err_t file_system_write_file(const char *path, const void *contents, size_t 
     }
 
     char temporary_path[128];
-    int length = snprintf(temporary_path, sizeof(temporary_path), "%s.tmp", resolved_path);
+    int  length = snprintf(temporary_path, sizeof(temporary_path), "%s.tmp", resolved_path);
     if (length < 0 || (size_t)length >= sizeof(temporary_path))
     {
         return ESP_ERR_INVALID_SIZE;
@@ -223,7 +223,7 @@ esp_err_t file_system_preserve_corrupt_file(const char *path)
         return ESP_ERR_INVALID_STATE;
     }
 
-    char resolved_path[128];
+    char      resolved_path[128];
     esp_err_t err = resolve_path(path, resolved_path, sizeof(resolved_path));
     if (err != ESP_OK)
     {
@@ -233,8 +233,8 @@ esp_err_t file_system_preserve_corrupt_file(const char *path)
     char backup_path[128];
     for (unsigned int index = 1; index <= 100; ++index)
     {
-        int length = snprintf(backup_path, sizeof(backup_path), "%s.corrupt.%u", resolved_path,
-                              index);
+        int length =
+            snprintf(backup_path, sizeof(backup_path), "%s.corrupt.%u", resolved_path, index);
         if (length < 0 || (size_t)length >= sizeof(backup_path))
         {
             return ESP_ERR_INVALID_SIZE;

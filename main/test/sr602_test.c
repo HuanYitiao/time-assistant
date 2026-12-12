@@ -3,10 +3,10 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
-#include "esp_log.h"
 #include "esp_event.h"
-#include "pins.h"
+#include "esp_log.h"
 #include "motion_events.h"
+#include "pins.h"
 #include "sr602.h"
 
 static const char *TAG = "sr602_test";
