@@ -47,8 +47,18 @@ dependencies:
     source:
       type: idf
     version: 6.1.1
+  joltwallet/littlefs:
+    component_hash: 98b5f96bcfbbfad65630fc3c47374e1b0da438c85432f76c7f4676010247576b
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=5.0'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 1.23.4
   lvgl/lvgl:
-    component_hash: d5e723db3a3feca71e34e333a6598b7624e3822577d374e1d44f0e18374952e1
+    component_hash: 7d82410747bbfb319531449749e940f440f8414f041f9eaba13f0d1dd7f58cdd
     dependencies:
     - name: espressif/freetype
       registry_url: https://components.espressif.com
@@ -77,13 +87,14 @@ dependencies:
     source:
       registry_url: https://components.espressif.com/
       type: service
-    version: 9.6.0
+    version: 9.6.0~1
 direct_dependencies:
 - espressif/cjson
 - espressif/esp_lcd_sh1107
 - espressif/esp_lvgl_port
 - espressif/led_strip
+- joltwallet/littlefs
 - lvgl/lvgl
-manifest_hash: 457e3581d1cc1bde9a71548981b025290fe3179eb062632736c4976e20fe7501
+manifest_hash: 8d320c17bf51f4bb7ca7da4114a245b3d2c11bf2da47341e8bb126ccb204e030
 target: esp32s3
 version: 3.0.0

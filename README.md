@@ -16,9 +16,35 @@ idf.py build
 `main/main.c` is the application. The manual tests are in `main/test/`. To run one, open
 `idf.py menuconfig` -> **Time Assistant** -> **Program to run**, select it, save and flash.
 
+### Normal application: motion histogram and network time
+
+The normal application starts Wi-Fi and SNTP in the background, so sensor event capture does not
+wait for network time. Fill in `middleware/wifi/wifi_credentials.h` before flashing. The board
+retries Wi-Fi/time synchronization when it is unavailable; motion events are not recorded until
+the first successful sync. After 24 hours without a successful sync, it keeps recording from the
+running system clock in holdover mode and logs a warning.
+
+The shared middleware event component is in `middleware/events/`. The SR602 publishes rising and
+falling state changes through its motion event API; an application module can subscribe with
+`motion_events_subscribe()` without polling the sensor GPIO.
+Application services are organized by feature in `application/time_service/`,
+`application/file_system/`, and `application/motion_register/`. The detector and register logic
+live in separate subdirectories of `motion_register`; register data is persisted through the
+LittleFS file-system module. `file_system_read_file()` reads a relative LittleFS path into an
+allocated buffer (up to 8 KB); callers release it with `free()`.
+The motion register increments one of 144 ten-minute slots in Swedish local time at most
+once per corresponding UTC ten-minute interval. It stores the readable histogram in
+`/littlefs/motion_histogram.json` and the last successful synchronization diagnostic separately in
+`/littlefs/time_state.json`.
+
+The firmware uses a custom partition table with a 1 MB LittleFS partition. A blank or unmountable
+LittleFS partition is formatted on mount. When moving from an older partition layout, flash the new
+partition table together with the application.
+
 ### SR602 motion sensor
 
-Logs when motion starts and stops. Wire OUT to GPIO4, + to 3V3 and - to GND.
+The manual sensor test logs both motion state transitions using the same event path as the
+application. Wire OUT to GPIO4, + to 3V3 and - to GND.
 
 ### OLED display
 
@@ -69,7 +95,8 @@ The test prints built-in sample data by default: no Wi-Fi, no API quota used.
 
 To get real departures:
 
-1. Fill in `middleware/wifi/wifi_credentials.h` (2.4 GHz Wi-Fi only) and `API/config/config.json`.
+1. Fill in `middleware/wifi/wifi_credentials.h` (2.4 GHz Wi-Fi only) and
+   `application/integrations/trafiklab/config/config.json`.
    Both are created by the first build and ignored by Git.
 2. Run `idf.py menuconfig`, open **Time Assistant** and enable **Use live Trafiklab API**.
 3. Run `idf.py -p PORT flash monitor`.
@@ -77,11 +104,11 @@ To get real departures:
 Live mode sends a request every 60 seconds while the board is powered. Disable the option and
 flash again when you are done testing.
 
-## API module
+## Trafiklab integration
 
-The portable API implementation is in `API/`. It provides the core configuration,
-bus models and service, plus the ESP-IDF HTTP adapter. The root firmware build
-registers `API/` as an extra ESP-IDF component.
+The Trafiklab integration is in `application/integrations/trafiklab/`. It provides the core
+configuration, bus models and service, plus the ESP-IDF HTTP adapter. The root firmware build
+registers it as an extra ESP-IDF component.
 
-Create `API/config/config.json` locally using the keys and area ID for your device.
-It is ignored by Git and embedded into the firmware by the API component.
+Create `application/integrations/trafiklab/config/config.json` locally using the keys and area ID
+for your device. It is ignored by Git and embedded into the firmware by the Trafiklab component.

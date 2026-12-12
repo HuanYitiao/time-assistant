@@ -21,7 +21,7 @@ Call `trafiklab_bus_load_config()` to load the embedded values; no filesystem or
 
 ## Include the component
 
-The project root registers `API/` as an extra ESP-IDF component. Application code can include:
+The project root registers `application/integrations/trafiklab/` as an extra ESP-IDF component. Application code can include:
 
 ```c
 #include "trafiklab_bus.h"

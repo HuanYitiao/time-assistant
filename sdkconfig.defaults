@@ -14,9 +14,10 @@ CONFIG_SPIRAM_SPEED_80M=y
 # CPU
 CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
 
-# 分区表：单 app 大分区，用满 16MB
-CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
+# Custom partition table: large factory app plus a 1 MB LittleFS data partition.
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
 
-# HTTPS certificate bundle used by the API module
+# HTTPS certificate bundle used by the Trafiklab integration
 CONFIG_MBEDTLS_CERTIFICATE_BUNDLE=y
 CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_DEFAULT_FULL=y
