@@ -163,7 +163,10 @@ static bool prepare_live_api(trafiklab_bus_config_t *config)
 
     if (trafiklab_bus_load_config(config, error, sizeof(error)) != 0)
     {
-        ESP_LOGE(TAG, "Config failed: %s (fill in API/config/config.json and rebuild)", error);
+        ESP_LOGE(TAG,
+                 "Config failed: %s (fill in "
+                 "application/integrations/trafiklab/config/config.json and rebuild)",
+                 error);
         return false;
     }
     ESP_LOGI(TAG, "Station: %s (area_id %s)", config->home_bus_station, config->area_id);

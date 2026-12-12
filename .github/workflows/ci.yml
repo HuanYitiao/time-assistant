@@ -38,10 +38,12 @@ jobs:
           import os
           from pathlib import Path
 
-          template = Path("API/config/config.json.example")
+          template = Path("application/integrations/trafiklab/config/config.json.example")
           config = json.loads(template.read_text())
           config["api_key"] = os.environ.get("TRAFIKLAB_API_KEY", "")
-          Path("API/config/config.json").write_text(json.dumps(config, indent=2) + "\n")
+          Path("application/integrations/trafiklab/config/config.json").write_text(
+              json.dumps(config, indent=2) + "\n"
+          )
           PY
 
       - name: Build firmware

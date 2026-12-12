@@ -1,3 +1,4 @@
+#include "application.h"
 #include "departures_test.h"
 #include "display_test.h"
 #include "esp_log.h"
@@ -18,6 +19,6 @@ void app_main(void)
 #elif defined(CONFIG_TA_RUN_RGB_LED_TEST)
     rgb_led_test_run();
 #else
-    ESP_LOGI("main", "Time Assistant started");
+    ESP_ERROR_CHECK(application_start());
 #endif
 }

@@ -5,5 +5,5 @@ managed_components/
 .vscode/
 *.pyc
 *.wav
-API/config/config.json
+application/integrations/trafiklab/config/config.json
 wifi_credentials.h

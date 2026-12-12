@@ -1,0 +1,30 @@
+idf_component_register(
+    SRCS
+        "application.c"
+        "file_system/file_system.c"
+        "time_service/time_service.c"
+        "motion_register/motion_register.c"
+        "motion_register/motion_detector/motion_detector.c"
+        "motion_register/register/register.c"
+    INCLUDE_DIRS "."
+    PRIV_INCLUDE_DIRS
+        "file_system"
+        "time_service"
+        "motion_register"
+        "motion_register/motion_detector"
+        "motion_register/register"
+    REQUIRES
+        esp_driver_gpio
+        esp_event
+        esp_netif
+        esp_timer
+        freertos
+        joltwallet__littlefs
+        lwip
+        events
+        nvs_flash
+        pins
+        sr602
+        wifi
+        espressif__cjson
+)
