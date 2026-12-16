@@ -1,0 +1,25 @@
+{
+  "task": "wake",
+  "classes": [
+    "wake_up",
+    "not_wake_up"
+  ],
+  "input_shape": [
+    1,
+    1,
+    40,
+    101
+  ],
+  "input_type": "float32 MFCC tensor",
+  "sample_rate": 16000,
+  "clip_seconds": 1.0,
+  "features": {
+    "type": "mfcc",
+    "n_mfcc": 40,
+    "n_mels": 40,
+    "n_fft": 512,
+    "hop_length": 160,
+    "zero_c0": true
+  },
+  "quantization": "float32"
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "actions": [
+    {
+      "id": 1,
+      "name": "CHECK_MY_RIDE",
+      "command_label": "cmd_check_ride",
+      "description": "Check the current ride status",
+      "enabled": true
+    }
+  ]
+}

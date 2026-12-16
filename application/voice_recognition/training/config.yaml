@@ -1,0 +1,36 @@
+audio:
+  sample_rate: 16000
+  channels: 1
+  sample_format: pcm_s16le
+  clip_seconds: 1.0
+  crop: loudest              # recordings are longer than clip_seconds
+  train_jitter_seconds: 0.15 # random window shift, training split only
+
+features:
+  type: mfcc
+  n_mfcc: 40
+  n_mels: 40
+  n_fft: 512
+  hop_length: 160
+  zero_c0: true   # remove the loudness cue; keep in sync with VOICE_ZERO_C0 in audio_features.h
+
+models:
+  wake:
+    architecture: ds_cnn
+    classes: [wake_up, not_wake_up]
+  command:
+    architecture: ds_cnn
+    # Command labels are discovered from dataset/cmd_list subdirectories.
+    unknown_class: unknown
+
+training:
+  batch_size: 16
+  epochs: 15
+  learning_rate: 0.001
+  seed: 42
+
+dataset:
+  train_ratio: 0.70
+  validation_ratio: 0.15
+  test_ratio: 0.15
+  split_group: session

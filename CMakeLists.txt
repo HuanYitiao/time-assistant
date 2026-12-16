@@ -2,7 +2,12 @@
 # CMakeLists in this exact order for cmake to work correctly
 cmake_minimum_required(VERSION 3.22)
 
-set(EXTRA_COMPONENT_DIRS "application/integrations/trafiklab" "application" "middleware")
+set(EXTRA_COMPONENT_DIRS
+    "application/integrations/trafiklab"
+    "application/voice_recognition"
+    "application"
+    "middleware"
+)
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(time_assistant)
