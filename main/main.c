@@ -5,6 +5,7 @@
 #include "inmp441_test.h"
 #include "rgb_led_test.h"
 #include "sr602_test.h"
+#include "voice_test.h"
 
 void app_main(void)
 {
@@ -18,6 +19,8 @@ void app_main(void)
     inmp441_test_run();
 #elif defined(CONFIG_TA_RUN_RGB_LED_TEST)
     rgb_led_test_run();
+#elif defined(CONFIG_TA_RUN_VOICE_TEST)  // add these two lines
+    voice_test_run();
 #else
     ESP_ERROR_CHECK(application_start());
 #endif

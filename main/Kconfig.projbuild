@@ -24,6 +24,9 @@ menu "Time Assistant"
         config TA_RUN_RGB_LED_TEST
             bool "Test: on-board RGB LED"
 
+        config TA_RUN_VOICE_TEST
+            bool "Test: Run voice recognition test"
+
     endchoice
 
     config TA_USE_LIVE_API
