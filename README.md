@@ -2,7 +2,7 @@
 
 ESP32-S3 firmware built with native ESP-IDF.
 
-- **Chip**: ESP32-S3 (N16R8: 16 MB flash, 8 MB octal PSRAM)
+- **Chip**: ESP32-S3 (N32R16: 32 MB flash, 16 MB octal PSRAM)
 - **ESP-IDF**: v6.1.1
 
 ## Build
@@ -37,7 +37,7 @@ once per corresponding UTC ten-minute interval. It stores the readable histogram
 `/littlefs/motion_histogram.json` and the last successful synchronization diagnostic separately in
 `/littlefs/time_state.json`.
 
-The firmware uses a custom partition table with a 1 MB LittleFS partition. A blank or unmountable
+The firmware uses a custom partition table with a 16 MB LittleFS partition. A blank or unmountable
 LittleFS partition is formatted on mount. When moving from an older partition layout, flash the new
 partition table together with the application.
 

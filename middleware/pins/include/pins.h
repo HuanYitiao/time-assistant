@@ -7,8 +7,9 @@
  * Every GPIO used by the project is defined here, so conflicts are easy to spot.
  * Name them PIN_<DEVICE>_<SIGNAL>, for example PIN_LCD_SCLK.
  *
- * ESP32-S3 N16R8:
- *   Free to use:    1, 2, 4-18, 21, 38-42, 47, 48
+ * ESP32-S3 N32R16:
+ *   Free to use:    1, 2, 4-18, 21, 38-42
+ *                   47-48 are 1.8V only.
  *                   39-42 double as external JTAG pins.
  *                   38 or 48 drives the RGB LED on many dev boards.
  *                   11-18 are ADC2, which is unreliable while Wi-Fi is on. Use 1-10 for analog.
